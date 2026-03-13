@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+sqlalchemy
+geoalchemy2
+psycopg2-binary
+python-dotenv
+pydantic
+pydantic-settings
+google-generativeai
+geopandas
+shapely
+rasterio
+networkx
+osmnx
+scipy
+numpy
+Pillow
