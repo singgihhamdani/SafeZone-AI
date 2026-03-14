@@ -27,8 +27,8 @@ class SafeZone(Base):
     __tablename__ = "safe_zones"
 
     id = Column(Integer, primary_key=True, index=True)
-    # Using spatial reference system standard for GPS coords (SRID 4326 - WGS 84)
-    geometry = Column(Geometry(geometry_type='POLYGON', srid=4326))
+    # Commented out for local testing without SpatiaLite
+    # geometry = Column(Geometry(geometry_type='POLYGON', srid=4326))
     risk_score = Column(Float)
     accessibility_score = Column(Float)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
@@ -37,8 +37,8 @@ class EvacuationRoute(Base):
     __tablename__ = "evacuation_routes"
 
     id = Column(Integer, primary_key=True, index=True)
-    # Using spatial reference system standard for GPS coords (SRID 4326 - WGS 84)
-    origin_point = Column(Geometry(geometry_type='POINT', srid=4326))
-    destination_point = Column(Geometry(geometry_type='POINT', srid=4326))
-    route_geometry = Column(Geometry(geometry_type='LINESTRING', srid=4326))
+    # Commented out for local testing without SpatiaLite
+    # origin_point = Column(Geometry(geometry_type='POINT', srid=4326))
+    # destination_point = Column(Geometry(geometry_type='POINT', srid=4326))
+    # route_geometry = Column(Geometry(geometry_type='LINESTRING', srid=4326))
     estimated_time = Column(Integer) # In minutes or seconds depending on routing standard

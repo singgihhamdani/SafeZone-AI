@@ -52,48 +52,52 @@ git clone <URL_REPO_ANDA>
 cd "SafeZone AI"
 ```
 
-### Langkah 2 — Setup Database PostgreSQL
+### Langkah 2 — Setup Database PostgreSQL (Opsional untuk Testing Lokal)
+Jika ingin menggunakan SQLite untuk testing cepat tanpa install PostgreSQL, Anda cukup mengisi `.env` dengan `DATABASE_URL=sqlite:///./safezone.db`. Jika ingin menggunakan PostgreSQL sesungguhnya:
 ```bash
 # Buat database
 sudo -u postgres psql -c "CREATE DATABASE safezone_db;"
 sudo -u postgres psql -d safezone_db -c "CREATE EXTENSION postgis;"
 ```
-> 📖 Detail lebih lanjut ada di file `setup_database_linux.md`
 
-### Langkah 3 — Setup Backend (Python)
+### Langkah 3 — Setup Server Backend (Terminal 1)
+Buka terminal dan jalankan perintah berikut dari root folder proyek:
 ```bash
 cd backend
 
-# Buat virtual environment
-python3 -m venv venv
-source venv/bin/activate
+# Buat virtual environment (hanya pertama kali)
+python3 -m venv .venv
+source .venv/bin/activate
 
-# Install dependencies
+# Install dependencies (hanya pertama kali)
 pip install -r requirements.txt
 
 # Salin dan isi file environment
 cp .env.example .env
-# Edit .env → isi DATABASE_URL dan GEMINI_API_KEY Anda
-nano .env
 
-# Jalankan server backend
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+# Inisialisasi Database (SQLite/PostgreSQL)
+python3 init_db.py
+
+# Jalankan server backend (biarkan terminal terbuka)
+python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
+*Backend API akan berjalan di `http://localhost:8000`*
 
-### Langkah 4 — Setup Frontend (React)
+### Langkah 4 — Setup Server Frontend (Terminal 2)
+**Buka tab terminal baru**, pastikan Anda berada di root folder proyek, lalu jalankan:
 ```bash
-# Buka terminal baru
+# Masuk ke folder frontend
 cd frontend
 
-# Install dependencies
+# Install dependencies (hanya pertama kali)
 npm install
 
-# Jalankan server development
-npm run dev -- --host 0.0.0.0
+# Jalankan server development Vite (biarkan terminal terbuka)
+npm run dev
 ```
 
 ### Langkah 5 — Buka Aplikasi 🎉
-Buka browser di: **http://localhost:5173**
+Buka browser dan akses alamat yang diberikan oleh Vite: **http://localhost:5173**
 
 ---
 

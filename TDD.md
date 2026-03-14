@@ -483,9 +483,25 @@ Service Workers to cache PWA assets (HTML, CSS, JS, and essential base maps) for
 Integration with real-time weather data (BMKG/OpenWeather/Open-Meteo) for landslide precipitation analysis.
 
 Proactive Web Push Notification system (Social EWS) via PWA Service Worker for community-triggered alerts.
+* **Frontend Push Handler:** Updating `vite-plugin-pwa` configuration to inject custom Service Worker code that listens for the `push` event and triggers system-level `showNotification()`.
+* **Subscription Management:** Utilizing the browser's `PushManager` API and public VAPID keys to prompt users for notification permissions. Sending the generated `endpoint` and encryption keys (`p256dh`, `auth`) to the backend.
+* **Backend Trigger (`pywebpush`):** Upgrading `report_service.py` to calculate a "Danger Radius" (e.g., 5km) around newly validated severe hazard reports. The backend will query the `UserSubscription` table for affected users and use their stored tokens to blast the encrypted warning payload directly to Google/Apple Push Servers.
 
-Integration with official disaster monitoring systems (BNPB/BPBD early warning radar networks).
+Integration with national Early Warning Systems (EWS) like BMKG/BNPB.
+* **Backend EWS Service (`ews_service.py`):** Requires building a scheduled polling mechanism (e.g., using Celery with Redis or APScheduler) to constantly pull regional alerts from open governmental APIs.
+* **National Alert Webhooks:** Exposing endpoints for local BPBDs to push critical incident data securely directly into our mapping engine.
+* **Mass SMS Gateway Layer:** Implementing an asynchronous message queue (RabbitMQ/Celery) to batch-process SMS API requests (via Twilio/Infobip) targeted geographically based on `User.last_known_location` bounding boxes during severe emergencies.
+
+**Post-Disaster & EWS Resilience Architecture:**
+* **SOS Triage Database:** New schema models for `RescueRequest` tracking real-time victim locations, and `SafeZoneCapacity` tracking medical/logistical supplies at designated evacuation nodes.
+* **Human-in-the-Loop (HITL) Dashboard:** A secure Next.js/React administration panel for BPBD operators to manually review and approve/reject AI-validated "CRITICAL" hazard reports before triggering mass `pywebpush` or SMS broadcasting payloads.
+* **Low-Tech USSD/SMS Engine:** A lightweight FastAPI endpoint integrating with telecom USSD/SMS APIs to parse incoming text messages (e.g., "POSISI -7.4 109.7"), run the routing algorithm offline, and reply with plain-text compass directives.
 
 Support for additional disaster types (floods, earthquakes, volcanic eruptions).
+
+Support for detecting specific landslide phenomena (Soil Creep, Debris Flow). This will require extending the `gis_data_loader.py` and the Data Pipeline to ingest and process:
+* **Soil/Geology Polygons (`.geojson` / `.shp`):** For Soil Creep (Tanah Rayapan) susceptibility mapping (identifying high-clay soil compositions).
+* **Land Cover Rasters (`.tif`):** To assign friction/resistance weights based on vegetation density.
+* **Hydrological River Networks (`.geojson` LineStrings):** To calculate 50-100m buffer zones tracking Debris Flow (Aliran Bahan Rombakan) paths along valley bottoms.
 
 AI predictive simulation modeling (LSTM/fluid dynamics) for real-time hazard progression forecasting.

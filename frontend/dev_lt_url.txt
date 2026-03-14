@@ -1,0 +1,13 @@
+your url is: https://hungry-towns-knock.loca.lt
+/home/ultraman/.nvm/versions/node/v18.17.0/lib/node_modules/localtunnel/bin/lt.js:81
+    throw err;
+    ^
+
+Error: connection refused: localtunnel.me:10409 (check your firewall settings)
+    at Socket.<anonymous> (/home/ultraman/.nvm/versions/node/v18.17.0/lib/node_modules/localtunnel/lib/TunnelCluster.js:52:11)
+    at Socket.emit (node:events:514:28)
+    at emitErrorNT (node:internal/streams/destroy:151:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:116:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+
+Node.js v18.17.0

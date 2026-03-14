@@ -27,9 +27,10 @@ def get_risk_map(latitude: float, longitude: float):
 
 @router.get("/safe-zones")
 def get_safe_zones(latitude: float, longitude: float):
-    """Returns safe zone locations near the user using real GIS raster processing."""
-    safe_zones = gis_utils.calculate_safe_zones_near_point(lat=latitude, lon=longitude)
-    return {"status": "success", "data": safe_zones}
+    """Returns safe zone locations near the user. (Note: Marked as DEPRECATED in TDD)"""
+    # Use the dynamic escape node finder instead of the missing function
+    safe_zone = gis_utils.find_dynamic_escape_node(origin_lat=latitude, origin_lon=longitude)
+    return {"status": "success", "data": [safe_zone] if safe_zone else []}
 
 @router.get("/evacuation-route")
 def get_evacuation_route(origin_lat: float, origin_lng: float, db: Session = Depends(get_db)):

@@ -292,10 +292,23 @@ Fitur MVP:
 Perencanaan integrasi & Perbaikan arsitektural masa depan platform kelak menyasar prioritas pemindahan aspek fitur:
 
 * Pelonggaran batasan dan menambah kapabilitas algoritma pemetaan tipe model longsor lainnya (*framework model scaling parameter landslide types detection supports*, meliputi pergerakan tanah rayapan, aliran bahan rombakan, dll).
-* Integrasi data cuaca real-time (BMKG/OpenWeather/Open-Meteo) untuk memperhitungkan faktor kelembaban dan curah hujan sebagai akselerator risiko longsor ke dalam analisis Gemini AI.
+  * **Kebutuhan Data Eksternal Tambahan (GIS Pipelines):**
+    * **Jalur Sungai / Jaringan Hidrologi:** Diperlukan dalam format `.geojson` atau `.shp` (Vektor Garis) berisi nama/lebar sungai untuk menghitung *buffer zone* risiko aliran bahan rombakan (debris flow) di dasar lembah.
+    * **Peta Tutupan Lahan (Land Cover):** Diperlukan dalam format `.tif` (Raster) atau `.geojson` (Poligon) untuk mendeteksi area tanah terbuka/tanpa vegetasi penahan lahan yang rentan rayapan.
+    * **Peta Geologi / Jenis Tanah:** Diperlukan dalam format `.geojson` atau `.shp` (Vektor Poligon) untuk mengidentifikasi keberadaan tanah lempung (clay) yang memicu pergerakan rayapan (soil creep).
 * Perintisan sambungan perangkaian korelasi gerbang koneksi / sistem peringatan dini Early Warning System / SMS blast massal sinkron dengan arsitektur jaringan peringatan & instrumen parameter server radar nasional milik otoritas institusi pertahanan darurat / tanggap nasional seperti BNPB, BPBD, dan sistem hidrometeorologi.
-* Fitur sistem modul ekstra untuk peramalan prediksi prakiraan AI/GIS Modeling predictive (memakai Deep Learning Time Series Forecasting/LSTM atau integrasi analisis AI fluid dynamic) demi menyimulasikan dinamika arus banjir lumpur dan memprediksi kemana rute aman bergeser.
+  * **Kebutuhan Teknis & Infrastruktur Tambahan (Tahap 2):**
+    * **Jalur Integrasi API Pemerintah:** Membutuhkan MoU dan akses API resmi (Webhooks/JSON feeds) ke server BMKG/BNPB untuk menarik peringatan gempa bumi dan cuaca esktrem secara *real-time*.
+    * **Layanan SMS Gateway / Vendor Pesan:** Berlangganan layanan pihak ketiga (seperti Twilio, Infobip) penyedia jalur SMS/WhatsApp Massal untuk proses *broadcasting* notifikasi pautan peta pelarian PWA.
+    * **Penyimpanan Nomor Pengguna:** Modifikasi basis data (Database) untuk mengoleksi dengan izin (Consent) nomor telepon pengguna dan lokasi *Last Known Position* tanpa menyedot GPS sepanjang waktu.
 * Sistem Web Push Notification proaktif berbasis PWA Service Worker untuk mengirim peringatan darurat ke HP warga yang berada di radius bahaya, terintegrasi dengan data laporan komunitas (*Social EWS / Crowdsourced Early Warning System*).
+  * **Kebutuhan Teknis Lanjut (Tahap 2):**
+    * Mengimplementasikan `Push API` pada Service Worker Vite (`sw.js`) untuk membangunkan HP *user* dan menampilkan notifikasi layar (*Lockscreen popup*) biarpun peramban sedang ditutup.
+    * Menggenerasi *VAPID Keys* (Standar Protokol Autentikasi Web Push) untuk mengamankan jalur komando dari server FastAPI `pywebpush` menuju server *broadcaster* HP pengguna (Google FCM / Mozilla).
+    * Penambahan tabel `UserSubscription` di *database* PostGIS untuk memetakan token/URL Push unik setiap HP dan melakukan *query* radius bahaya terhadap lokasi terakhir `Last Known Location` dari masing-masing token.
+* **Manajemen Pascabencana (Post-Disaster SOS & Triage):** Pengembangan fitur untuk memancarkan sinyal darurat (SOS) berisi lokasi presisi absolut dari korban di Zona Aman menuju dasbor komando Basarnas/Ambulans, dilengkapi dengan metrik daya tampung logistik/medis pada masing-masing Zona Aman.
+* **Validasi Kepanikan Massal (Human-in-the-Loop EWS):** Mencegah *False Positives* dari laporan warga/AI dengan mensyaratkan persetujuan manual (Moderasi *Approve/Reject*) dari admin BPBD/Pusat sebelum sistem otonom diizinkan memicu alarm Web Push atau SMS Blast skala masif ke ribuan warga.
+* **Jalur Darurat Spesifikasi Rendah (USSD/SMS Fallback):** Penciptaan protokol interaksi USSD (misal: `*123*911#`) atau SMS Gateway dua arah (SMS "POSISI" ke nomor darurat) bagi masyarakat di pelosok dengan *smartphone* spesifikasi rendah/tanpa kuota internet, guna memastikan mereka tetap dapat menerima instruksi arah evakuasi dasar berupa teks kompas.
 
 ---
 

@@ -136,14 +136,28 @@ const MapComponent = ({ userLocation, setUserLocation, activeSafeZone, routeGeom
           </Marker>
         ))}
 
-        {/* Evacuation Route Polyline */}
+        {/* Layer 1: Outline/Glow for Evacuation Route */}
         {routeGeometry && (
           <Polyline 
             positions={routeGeometry.coordinates.map(c => [c[1], c[0]])} 
-            color={isHighContrast ? "#eab308" : "#2563eb"} // Yellow vs Blue
-            weight={isHighContrast ? 8 : 6}
-            opacity={0.9}
+            color={isHighContrast ? "#ffffff" : "#1e3a8a"} // White outline for HC, dark blue for normal
+            weight={isHighContrast ? 12 : 10}
+            opacity={0.7}
             lineJoin="round"
+            lineCap="round"
+          />
+        )}
+        
+        {/* Layer 2: Core Evacuation Route Polyline (Jalur Biru Lari/Motor) */}
+        {routeGeometry && (
+          <Polyline 
+            positions={routeGeometry.coordinates.map(c => [c[1], c[0]])} 
+            color={isHighContrast ? "#eab308" : "#3b82f6"} // Yellow vs Vibrant Blue
+            weight={isHighContrast ? 8 : 6}
+            opacity={1.0}
+            lineJoin="round"
+            lineCap="round"
+            dashArray={isHighContrast ? undefined : "1, 12"} // Adding dashes for a 'running path' look, optional but distinct!
           >
             <Popup>
               <div className={`font-bold ${isHighContrast ? 'text-yellow-600' : 'text-blue-700'}`}>Rute Evakuasi Teraman</div>

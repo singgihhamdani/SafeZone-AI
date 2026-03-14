@@ -3,7 +3,7 @@ import axios from 'axios';
 import Sidebar from './components/Sidebar';
 import MapComponent from './components/MapComponent';
 
-const API_BASE = 'http://127.0.0.1:8000/api';
+const API_BASE = 'http://192.168.1.6:8000/api';
 
 const HARDCODED_SAFE_ZONES = [
   { id: 'offline-sz-1', name: 'Alun-Alun Banjarnegara', lat: -7.3995, lng: 109.6995 },
